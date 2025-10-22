@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo de Caballeros MMM Suba Rincón</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900;1,400&display=swap" rel="stylesheet">
+    
+    <link href="styles.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="min-h-screen">
+
+    <div id="password-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[9999] p-4 hidden">
+        <div class="bg-white p-6 sm:p-8 rounded-xl shadow-2xl w-full max-w-sm transform transition-all duration-300 scale-100 opacity-100">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Acceso a Venta de Actividades</h3>
+            <p class="text-sm text-gray-600 mb-4">Introduce la clave para acceder:</p>
+            <input type="password" id="password-input" class="w-full p-3 border-2 border-gray-300 rounded-lg mb-4 focus:ring-accent-blue focus:border-accent-blue outline-none text-gray-800" placeholder="Clave de acceso">
+            <div class="flex justify-end space-x-3">
+                <button id="close-modal-button" class="px-4 py-2 text-sm font-medium text-gray-600 rounded-full hover:bg-gray-100 transition">Cancelar</button>
+                <button id="access-button" class="px-4 py-2 text-sm font-medium text-white bg-accent-blue rounded-full hover:bg-blue-800 transition">Acceder</button>
+            </div>
+        </div>
+    </div>
+    
+    <nav id="navbar" class="bg-white sticky top-0 z-50 shadow-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#inicio" class="flex items-center flex-shrink-0">
+                    <img class="h-8 w-auto" src="logo.png" alt="Logo Caballeros Suba Rincón">
+                    <span class="text-lg sm:text-2xl font-black text-gray-800 tracking-wider ml-2 truncate">
+                        <span class="hidden md:inline">GRUPO DE CABALLEROS</span> 
+                        <span class="md:hidden text-base">CABALLEROS</span> 
+                        <span class="accent-blue">MMM SUBARINCÒN</span>
+                    </span>
+                </a>
+                
+                <div class="hidden md:flex md:space-x-3 lg:space-x-4 items-center">
+                    <a href="#inicio" class="text-gray-600 hover:text-gray-900 font-medium px-3 py-2 rounded-lg transition duration-150 active-link" data-section="inicio">Inicio</a>
+                    <a href="#liderazgo" class="text-gray-600 hover:text-gray-900 font-medium px-3 py-2 rounded-lg transition duration-150 active-link" data-section="liderazgo">Liderazgo</a>
+                    <a href="#miembros" class="text-gray-600 hover:text-gray-900 font-medium px-3 py-2 rounded-lg transition duration-150 active-link" data-section="miembros">Miembros</a>
+                    <a href="#eventos" class="text-gray-600 hover:text-gray-900 font-medium px-3 py-2 rounded-lg transition duration-150 active-link" data-section="eventos">Eventos</a>
+                    <a href="#articulos" class="text-gray-600 hover:text-gray-900 font-medium px-3 py-2 rounded-lg transition duration-150 active-link" data-section="articulos">Artículos</a>
+                    <a href="#videos" class="text-gray-600 hover:text-gray-900 font-medium px-3 py-2 rounded-lg transition duration-150 active-link" data-section="videos">Videos</a>
+                    </div>
+
+                <div class="md:hidden">
+                    <button id="open-modal-button-mobile" class="px-3 py-1 text-sm font-medium text-gray-900 bg-accent-yellow rounded-full shadow-md hover:bg-yellow-600 transition duration-300">
+                        Ventas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="inicio" class="relative min-h-[50vh] flex items-center justify-center text-white p-6" 
+            style="background-image: url('generaciones.jpg'); background-size: cover; background-position: center;">
+            
+            <div class="absolute inset-0 bg-black bg-opacity-60"></div> 
+            
+            <div class="relative text-center max-w-4xl mx-auto">
+                <img src="logo.png" alt="Logo" class="w-20 sm:w-28 h-auto mx-auto mb-4 opacity-90">
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold mb-4 leading-tight" 
+                    style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);">
+                    GRUPO DE CABALLEROS <span class="text-accent-yellow">MMM SUBA RINCÓN</span>
+                </h1>
+                <p class="text-base sm:text-xl font-medium mb-8 max-w-2xl mx-auto" 
+                    style="text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);">
+                    Hombres de Fe, Fortaleza y Visión para el Reino de Dios.
+                </p>
+                <a href="#liderazgo" class="inline-block px-8 py-3 text-lg font-bold rounded-full shadow-2xl transition duration-300 transform hover:scale-105 
+                    bg-accent-yellow text-gray-900 border-2 border-accent-yellow hover:shadow-xl">
+                    Conoce el Liderazgo
+                </a>
+            </div>
+        </section>
+
+        <section id="mision" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:grid lg:grid-cols-3 lg:gap-8 items-center">
+                    <div class="lg:col-span-1 mb-8 lg:mb-0">
+                        <h2 class="text-3xl font-extrabold text-gray-900">Nuestra Misión</h2>
+                    </div>
+                    <div class="lg:col-span-2 space-y-4 text-lg text-gray-700">
+                        <p>Somos un grupo de hombres comprometidos con el servicio a Dios, la iglesia y la comunidad. Nuestra misión es edificar a cada caballero para que sea un líder íntegro en su hogar, trabajo y congregación.</p>
+                        <p class="font-semibold">Buscamos reflejar los valores de fe, fortaleza, unidad y servicio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="liderazgo" class="py-16 bg-light-bg-blue">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="text-sm font-semibold uppercase tracking-wider text-accent-blue">Guías Espirituales</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">Nuestro Liderazgo</h2>
+                
+                <div class="relative mt-8">
+                    <div id="carousel-container" class="relative overflow-hidden rounded-2xl shadow-2xl bg-white mx-auto max-w-4xl">
+                        
+                        <div id="carousel-slider" class="flex transition-transform duration-500 ease-in-out">
+                            <div class="carousel-slide flex-shrink-0 w-full p-8 md:flex md:items-center">
+                                <img id="leader-photo-0" src="tesorero.jpg" alt="Foto del Tesorero (Provisional)" class="main-photo-style mx-auto md:ml-0 md:mr-8 mb-4 md:mb-0">
+                                <div class="text-left">
+                                    <h3 id="leader-name-0" class="text-3xl font-bold accent-blue mb-2">Hno. [Nombre Tesorero]</h3>
+                                    <p id="leader-role-0" class="text-xl font-semibold text-gray-800 mb-4">Tesorero del Grupo</p>
+                                    <p id="leader-text-0" class="text-gray-600 italic">"Sirviendo con fidelidad y transparencia para que la obra avance. El servicio a Dios es nuestra mayor recompensa."</p>
+                                </div>
+                            </div>
+                            
+                            <div class="carousel-slide flex-shrink-0 w-full p-8 md:flex md:items-center">
+                                <img id="leader-photo-1" src="generaciones.jpg" alt="Foto de Liderazgo (Ejemplo)" class="main-photo-style mx-auto md:ml-0 md:mr-8 mb-4 md:mb-0">
+                                <div class="text-left">
+                                    <h3 id="leader-name-1" class="text-3xl font-bold accent-blue mb-2">Pastor [Raúl]</h3>
+                                    <p id="leader-role-1" class="text-xl font-semibold text-gray-800 mb-4">Pastor y Guía Espiritual</p>
+                                    <p id="leader-text-1" class="text-gray-600 italic">"Guiando a los hombres a ser pilares de fe en sus hogares y en la iglesia, edificando una generación fuerte."</p>
+                                </div>
+                            </div>
+                            
+                            <div class="carousel-slide flex-shrink-0 w-full p-8 md:flex md:items-center">
+                                <img id="leader-photo-2" src="fortaleza.jpeg" alt="Foto de Liderazgo (Ejemplo)" class="main-photo-style mx-auto md:ml-0 md:mr-8 mb-4 md:mb-0">
+                                <div class="text-left">
+                                    <h3 id="leader-name-2" class="text-3xl font-bold accent-blue mb-2">Hno. [Nombre Juan]</h3>
+                                    <p id="leader-role-2" class="text-xl font-semibold text-gray-800 mb-4">Coordinador de Evangelismo</p>
+                                    <p id="leader-text-2" class="text-gray-600 italic">"Llevando la palabra de salvación a cada rincón de Suba. Somos llamados a ser pescadores de hombres."</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button id="carousel-prev" class="carousel-button left-4">&#10094;</button>
+                        <button id="carousel-next" class="carousel-button right-4">&#10095;</button>
+                        <div id="carousel-dots" class="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="miembros" class="pt-16 pb-12 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-sm font-semibold uppercase tracking-wider text-accent-blue">Comunidad</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">Nuestros Valientes Caballeros</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">Conoce a los hombres de fe que conforman el Grupo de Caballeros MMM Suba Rincón.</p>
+                </div>
+                
+                <div id="members-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 mt-8">
+                    </div>
+                
+                <div class="text-center mt-10 flex flex-wrap justify-center gap-4">
+                    <button id="show-more-members" class="px-8 py-3 text-lg font-bold rounded-full shadow-lg transition duration-300 transform hover:scale-105 
+                        bg-accent-blue text-white border-2 border-accent-blue hover:shadow-xl">
+                        Mostrar más Caballeros
+                    </button>
+                    <button id="show-less-members" class="px-8 py-3 text-lg font-bold rounded-full shadow-lg transition duration-300 transform hover:scale-105 
+                        bg-gray-400 text-white border-2 border-gray-400 hover:bg-gray-500 hover:shadow-xl hidden">
+                        Ver menos
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="eventos" class="py-16 bg-light-bg-blue">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-sm font-semibold uppercase tracking-wider text-accent-blue">Fechas Importantes</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">Próximos Eventos</h2>
+                </div>
+
+                <div id="events-container" class="space-y-8">
+                    </div>
+            </div>
+        </section>
+
+        <section id="articulos" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-sm font-semibold uppercase tracking-wider text-accent-blue">Estudio de la Palabra</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">Artículos Destacados</h2>
+                </div>
+                
+                <div id="articulos-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="bg-light-bg-blue rounded-xl shadow-lg overflow-hidden flex flex-col glow-effect">
+                        <img src="fortaleza.jpeg" alt="Imagen del Artículo 1" class="w-full h-48 object-cover">
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">La Fortaleza del Hombre Cristiano</h3>
+                            <p class="text-gray-600 text-sm mb-4 flex-grow">Un análisis bíblico sobre cómo edificar una vida espiritual sólida, resistiendo las pruebas y manteniendo la fe inquebrantable.</p>
+                            <div class="mt-auto text-center">
+                                <a href="https://www.indubiblia.org/antiguo-testamento-1/genesis-1" class="inline-block px-6 py-2 text-sm font-semibold text-white bg-accent-blue rounded-full hover:bg-blue-800 transition shadow-md">Leer más</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-light-bg-blue rounded-xl shadow-lg overflow-hidden flex flex-col glow-effect">
+                        <img src="generaciones.jpg" alt="Imagen del Artículo 2" class="w-full h-48 object-cover">
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">El Legado de Fe a la Siguiente Generación</h3>
+                            <p class="text-gray-600 text-sm mb-4 flex-grow">La importancia de modelar un carácter piadoso para que nuestros hijos y jóvenes sigan el camino del Señor con convicción.</p>
+                            <div class="mt-auto text-center">
+                                <a href="#" class="inline-block px-6 py-2 text-sm font-semibold text-white bg-accent-blue rounded-full hover:bg-blue-800 transition shadow-md">Leer más</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-light-bg-blue rounded-xl shadow-lg overflow-hidden flex flex-col glow-effect">
+                        <img src="jesus_salva.jpg" alt="Imagen del Artículo 3" class="w-full h-48 object-cover">
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">El Llamado al Servicio</h3>
+                            <p class="text-gray-600 text-sm mb-4 flex-grow">Reflexión sobre el mandato de Jesús de servir al prójimo y cómo el hombre de Dios debe ser un siervo en su entorno.</p>
+                            <div class="mt-auto text-center">
+                                <a href="#" class="inline-block px-6 py-2 text-sm font-semibold text-white bg-accent-blue rounded-full hover:bg-blue-800 transition shadow-md">Leer más</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="videos" class="py-16 bg-light-bg-blue">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-sm font-semibold uppercase tracking-wider text-accent-blue">Multimedia</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">Videos y Predicaciones</h2>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-3 lg:gap-8">
+                    <div class="lg:col-span-2 mb-8 lg:mb-0 bg-white rounded-xl shadow-xl overflow-hidden">
+                        <div class="aspect-w-16 aspect-h-9 w-full"> 
+                            <iframe id="video-iframe" class="w-full h-full" 
+                                src="https://www.youtube.com/embed/QGGU1f0SV9c?rel=0" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="p-4 border-t">
+                            <p id="current-video-title" class="text-lg font-bold text-gray-900">Video Actual: Mensaje Principal del Culto</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl shadow-xl p-4">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">Más Videos</h3>
+                            
+                            <div id="video-list-scroll-wrapper"> 
+                                <div id="video-list" class="space-y-3">
+
+                                    <div class="video-list-item flex items-center p-2 rounded-lg cursor-pointer transition duration-150 hover:bg-accent-blue/5"
+                                         data-video-id="qYFq3qN-i3c" 
+                                         data-video-title="Conferencia: La Armadura de Dios">
+                                        <div class="flex-shrink-0 w-16 h-12 mr-3 rounded overflow-hidden relative">
+                                            <img src="https://img.youtube.com/vi/qYFq3qN-i3c/mqdefault.jpg" alt="Miniatura de video 2" class="w-full h-full object-cover">
+                                            <span class="absolute inset-0 flex items-center justify-center text-white bg-black bg-opacity-30 text-xs font-bold video-thumbnail-play-icon" aria-hidden="true">▶</span>
+                                        </div>
+                                        <div class="flex-grow">
+                                            <p class="text-sm font-semibold text-gray-800 truncate">Conferencia: La Armadura de Dios</p>
+                                            <p class="text-xs text-gray-500">Video 2: Clic para ver</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="video-list-item flex items-center p-2 rounded-lg cursor-pointer transition duration-150 hover:bg-accent-blue/5"
+                                         data-video-id="MvODk9QMer4" 
+                                         data-video-title="Culto en Vivo - Especial">
+                                        <div class="flex-shrink-0 w-16 h-12 mr-3 rounded overflow-hidden relative">
+                                            <img src="https://img.youtube.com/vi/MvODk9QMer4/mqdefault.jpg" alt="Miniatura de Culto en Vivo" class="w-full h-full object-cover">
+                                            <span class="absolute inset-0 flex items-center justify-center text-white bg-black bg-opacity-30 text-xs font-bold video-thumbnail-play-icon" aria-hidden="true">▶</span>
+                                        </div>
+                                        <div class="flex-grow">
+                                            <p class="text-sm font-semibold text-gray-800 truncate">Culto en Vivo - Especial</p>
+                                            <p class="text-xs text-gray-500">Video 3: Clic para ver</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="video-list-item flex items-center p-2 rounded-lg cursor-pointer transition duration-150 hover:bg-accent-blue/5"
+                                         data-video-id="f-t80kK5KAE" 
+                                         data-video-title="Testimonio de Caballero">
+                                        <div class="flex-shrink-0 w-16 h-12 mr-3 rounded overflow-hidden relative">
+                                            <img src="https://img.youtube.com/vi/f-t80kK5KAE/mqdefault.jpg" alt="Miniatura de video 4" class="w-full h-full object-cover">
+                                            <span class="absolute inset-0 flex items-center justify-center text-white bg-black bg-opacity-30 text-xs font-bold video-thumbnail-play-icon" aria-hidden="true">▶</span>
+                                        </div>
+                                        <div class="flex-grow">
+                                            <p class="text-sm font-semibold text-gray-800 truncate">Testimonio de Caballero</p>
+                                            <p class="text-xs text-gray-500">Video 4: Clic para ver</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="video-list-item flex items-center p-2 rounded-lg cursor-pointer transition duration-150 hover:bg-accent-blue/5"
+                                         data-video-id="eD2871sN-sI" 
+                                         data-video-title="Alabanza y Adoración">
+                                        <div class="flex-shrink-0 w-16 h-12 mr-3 rounded overflow-hidden relative">
+                                            <img src="https://img.youtube.com/vi/eD2871sN-sI/mqdefault.jpg" alt="Miniatura de video 5" class="w-full h-full object-cover">
+                                            <span class="absolute inset-0 flex items-center justify-center text-white bg-black bg-opacity-30 text-xs font-bold video-thumbnail-play-icon" aria-hidden="true">▶</span>
+                                        </div>
+                                        <div class="flex-grow">
+                                            <p class="text-sm font-semibold text-gray-800 truncate">Alabanza y Adoración</p>
+                                            <p class="text-xs text-gray-500">Video 5: Clic para ver</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="video-list-item flex items-center p-2 rounded-lg cursor-pointer transition duration-150 hover:bg-accent-blue/5"
+                                         data-video-id="K_M3bJ3nU4Y" 
+                                         data-video-title="Estudio Bíblico: Liderazgo">
+                                        <div class="flex-shrink-0 w-16 h-12 mr-3 rounded overflow-hidden relative">
+                                            <img src="https://img.youtube.com/vi/K_M3bJ3nU4Y/mqdefault.jpg" alt="Miniatura de video 6" class="w-full h-full object-cover">
+                                            <span class="absolute inset-0 flex items-center justify-center text-white bg-black bg-opacity-30 text-xs font-bold video-thumbnail-play-icon" aria-hidden="true">▶</span>
+                                        </div>
+                                        <div class="flex-grow">
+                                            <p class="text-sm font-semibold text-gray-800 truncate">Estudio Bíblico: Liderazgo</p>
+                                            <p class="text-xs text-gray-500">Video 6: Clic para ver</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="video-list-item flex items-center p-2 rounded-lg cursor-pointer transition duration-150 hover:bg-accent-blue/5"
+                                         data-video-id="qYFq3qN-i3c" 
+                                         data-video-title="Estudio Bíblico: Profecía">
+                                        <div class="flex-shrink-0 w-16 h-12 mr-3 rounded overflow-hidden relative">
+                                            <img src="https://img.youtube.com/vi/qYFq3qN-i3c/mqdefault.jpg" alt="Miniatura de video 7" class="w-full h-full object-cover">
+                                            <span class="absolute inset-0 flex items-center justify-center text-white bg-black bg-opacity-30 text-xs font-bold video-thumbnail-play-icon" aria-hidden="true">▶</span>
+                                        </div>
+                                        <div class="flex-grow">
+                                            <p class="text-sm font-semibold text-gray-800 truncate">Estudio Bíblico: Profecía</p>
+                                            <p class="text-xs text-gray-500">Video 7: Clic para ver</p>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </section>
+
+      <div class="max-w-md mx-auto mt-12 px-4"> 
+    <a href="https://forms.gle/s53rJag1vfQ6rL2A6" target="_blank"
+       class="relative block w-full text-center py-2 px-3 text-lg font-bold rounded-lg overflow-hidden
+              text-white shadow-lg transition duration-300 transform hover:scale-[1.01]
+              border-2 border-transparent hover:border-accent-yellow button-with-image-bg">
+        <span class="relative z-10">Peticiones / Oraciones</span>
+    </a>
+</div>      
+
+    </main>
+
+<section id="foro" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-sm font-semibold uppercase tracking-wider text-accent-blue">Comunidad Interactiva</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">Foro de Opiniones</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+                        Comparte tus comentarios, opiniones y peticiones generales con la comunidad.
+                    </p>
+                </div>
+
+                <div id="utterances-container" class="mt-8 p-6 bg-light-bg-blue rounded-xl shadow-lg">
+                    
+                    <script src="https://utteranc.es/client.js"
+                        repo="rmns82839-rgb/caballeros-suba-rincon-foro"
+                        issue-term="pathname"
+                        theme="github-light"
+                        crossorigin="anonymous"
+                        async>
+                    </script>
+                    
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <section id="venta-flotante" class="py-12 bg-white md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-extrabold text-gray-900 mb-4">¡Apoya nuestras Actividades!</h2>
+            <p class="text-lg text-gray-600 mb-6 max-w-xl mx-auto">
+                Accede a nuestro portal de venta de actividades con tu clave para colaborar con el grupo.
+            </p>
+            <button id="open-modal-button" class="px-10 py-4 text-xl font-bold text-gray-900 bg-accent-yellow rounded-full shadow-2xl hover:bg-yellow-600 transition duration-300 transform hover:scale-105">
+                Venta de Actividades
+            </button>
+        </div>
+    </section>
+
+    <footer class="bg-gray-100 border-t border-gray-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            
+            <div class="mb-6">
+                <p class="text-base font-semibold text-gray-800 mb-3">Síguenos / Únete a nosotros</p>
+                <div class="flex justify-center space-x-6">
+                    <a id="whatsapp-link" href="#" target="_blank" class="text-gray-600 hover:text-green-500 transition duration-300 transform hover:scale-110" aria-label="Únete al grupo de WhatsApp">
+                        <i class="fab fa-whatsapp text-3xl"></i>
+                    </a>
+                    <a id="facebook-link" href="#" target="_blank" class="text-gray-600 hover:text-blue-600 transition duration-300 transform hover:scale-110" aria-label="Síguenos en Facebook">
+                        <i class="fab fa-facebook-f text-3xl"></i>
+                    </a>
+                    <a id="youtube-link" href="#" target="_blank" class="text-gray-600 hover:text-red-600 transition duration-300 transform hover:scale-110" aria-label="Suscríbete a YouTube">
+                        <i class="fab fa-youtube text-3xl"></i>
+                    </a>
+                    <a id="instagram-link" href="#" target="_blank" class="text-gray-600 hover:text-pink-600 transition duration-300 transform hover:scale-110" aria-label="Síguenos en Instagram">
+                        <i class="fab fa-instagram text-3xl"></i>
+                    </a>
+                    <a id="tiktok-link" href="#" target="_blank" class="text-gray-600 hover:text-gray-900 transition duration-300 transform hover:scale-110" aria-label="Síguenos en TikTok">
+                        <i class="fab fa-tiktok text-3xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <p>&copy; 2025 Grupo de Caballeros. Todos los derechos reservados.</p>
+            <p class="text-xs mt-1">Versión Estática 2.4 (Última actualización: 21 de Octubre)</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
